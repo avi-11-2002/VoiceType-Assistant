@@ -180,6 +180,6 @@ Keep `VoiceType.exe` and the `_internal` folder together.
 
 ## Author
 
-(https://github.com/avi-11-2002)
+Avinash - https://github.com/avi-11-2002
 
 Developed as a Python and AI-powered desktop application project.
