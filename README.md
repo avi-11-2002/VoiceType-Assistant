@@ -92,7 +92,6 @@ VoiceType/
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/VoiceType.git
-cd VoiceType
 ```
 
 ### 2. Create a virtual environment
@@ -181,6 +180,6 @@ Keep `VoiceType.exe` and the `_internal` folder together.
 
 ## Author
 
-[**Avinash**](https://github.com/avi-11-2002)
+(https://github.com/avi-11-2002)
 
 Developed as a Python and AI-powered desktop application project.
