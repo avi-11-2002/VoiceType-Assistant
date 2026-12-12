@@ -88,11 +88,3 @@ def record_while_pressed(stop_event=None):
     print("Audio saved successfully:", output_path)
 
     return output_path
-
-
-if __name__ == "__main__":
-
-    audio_path = record_while_pressed()
-
-    if audio_path:
-        print("Recording saved at:", audio_path)

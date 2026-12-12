@@ -6,7 +6,6 @@ from transcription.whisper_engine import transcribe_audio, save_transcripts
 from transcription.text_refiner import refine_text
 from automation.text_injector import inject_text
 
-MODE = "general"
 
 def process_dictation():
 
@@ -34,9 +33,9 @@ def process_dictation():
         print("No speech recognized")
         return
 
-    print(f"\nRefining text using {MODE} mode...")
+    print(f"\nRefining text using ...")
 
-    refined_transcription = refine_text(raw_combined_transcription, mode=MODE)
+    refined_transcription = refine_text(raw_combined_transcription)
 
     if not refined_transcription or not refined_transcription.strip():
         print("Text refinement failed.")
@@ -45,7 +44,6 @@ def process_dictation():
     output_file = Path("outputs/transcripts.json")
 
     output_data = {
-        "mode" : MODE,
         "segments" : transcripts,
         "raw_transcription" : raw_combined_transcription,
         "refined_transcription" : refined_transcription
@@ -62,7 +60,6 @@ def process_dictation():
 
 def main():
 
-    print(f"Selected mode: {MODE}")
     print("VoiceType is running continuously.")
     print("Hold Right Ctrl to dictate.")
     print("Press Ctrl+C in this terminal to exit.")

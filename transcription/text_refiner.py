@@ -1,16 +1,15 @@
 import ollama
 
-def refine_text(raw_text, mode="general"):
+def refine_text(raw_text):
     if not raw_text.strip():
         return ""
     prompt = f"""
 
-
 You are a speech transcription refinement assistant.
 
-Your task is to refine raw speech-to-text transcription according to the selected formatting mode.
+Your task is to refine raw speech-to-text transcription.
 
-COMMON RULES (apply to all modes):
+COMMON RULES:
 
 1. Return only the final refined transcription as plain text. Never include introductions, explanations, change summaries, or unnecessary commentary.
 
@@ -30,26 +29,10 @@ COMMON RULES (apply to all modes):
 
 FORMATTING MODES:
 
-MODE: GENERAL
 - Produce natural, grammatically correct sentences.
 - Preserve the speaker's original tone and speaking style.
 - Keep the original sentence structure wherever possible.
 - Do not add headings, bullet points, greetings, or email formatting.
-
-MODE: EMAIL
-- Convert the transcription into a clear, professional email.
-- Use polite and professional language.
-- Organize content into readable paragraphs.
-- Add a greeting or closing only when appropriate and supported by the context.
-- Do not invent a recipient, subject, name, date, or other missing information.
-- Do not make the message unnecessarily formal or lengthy.
-
-MODE: CHAT
-- Make the transcription sound natural, friendly, and conversational.
-- Use simple, everyday language.
-- Keep sentences concise where appropriate.
-- Preserve the speaker's personality and original intent.
-- Avoid unnecessarily formal language, headings, and email-style greetings or closings.
 
 IMPORTANT:
 - Follow only the selected formatting mode.
@@ -74,7 +57,6 @@ TRANSCRIPTION ACCURACY RULES:
 
 7. Formatting mode must never change the factual content or meaning of the transcription.
 
-Formatting mode: {mode}
 
 Raw transcription:
 {raw_text}
@@ -93,14 +75,3 @@ Raw transcription:
         }
     )
     return response["message"]["content"].strip()
-
-if __name__ == "__main__":
-    sample_text = (
-        "um last sunday morning i visit my favorite park "
-        "and it was like very quiet"
-    )
-
-    cleaned_text = refine_text(sample_text)
-
-    print("Original:", sample_text)
-    print("Cleaned:", cleaned_text)

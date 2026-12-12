@@ -3,7 +3,7 @@ from faster_whisper import WhisperModel
 import json
 
 model = WhisperModel(
-    "small",
+    "large-v2",
     device="cpu",
     compute_type="int8"
 )

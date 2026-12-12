@@ -15,7 +15,7 @@ def segment_audio(audio_file, pad_ms=200):
 
     if remainder != 0:
         pad_length = samples_per_frame - remainder
-        padded_audio = np.pad(audio_data, (0, pad_length), mode="constant")
+        padded_audio = np.pad(audio_data, (0, pad_length))
     else:
         pad_length = 0
         padded_audio = audio_data

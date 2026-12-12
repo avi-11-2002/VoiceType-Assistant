@@ -8,23 +8,22 @@ def inject_text(text: str, restore_clipboard: bool = True) -> None:
         return
 
     previous_clipboard = None
+    clipboard_saved = False
+
     if restore_clipboard:
         try:
             previous_clipboard = pyperclip.paste()
+            clipboard_saved = True
         except pyperclip.PyperclipException:
-            previous_clipboard = None
+            pass
 
     pyperclip.copy(text)
     time.sleep(0.05)
     keyboard.send("ctrl+v")
 
-    if restore_clipboard and previous_clipboard is None:
-        time.sleep(0.1)
+    if restore_clipboard and clipboard_saved:
+        time.sleep(0.5)
         try:
             pyperclip.copy(previous_clipboard)
         except pyperclip.PyperclipException:
             pass
-
-if __name__ == "__main__":
-    time.sleep(2)  
-    inject_text("Hello from VoiceType!")
