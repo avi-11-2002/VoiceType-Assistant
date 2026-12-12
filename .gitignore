@@ -19,5 +19,6 @@ segments/*
 Thumbs.db
 *.log
 GUI/
+gui/
 audio/record_audio.py
 VoiceType.spec
